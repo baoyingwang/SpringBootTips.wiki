@@ -3,23 +3,58 @@
 Same with others, e.g. hibernate/ JdbcType template, etc
 
 # Mybatis files
-Mybatis包含一些自己概念中
-1. Mapper - 可以是XML，也可以是Annotation，两者还可以混用。
-在Spring中配置mapper xml位置即可
-Specify the mapper dir like below
-#mapper文件位置（mapper xml 与annotation可以共用！！！）
+Mybatis包含一些自己概念，这里可以与Spring做一些映射
+1. 声明@MapperScan而是的mybatis的mapper被Spring识别
+@MapperScan(basePackages = {"com.xxx.dao", "com.yyy.dao"})
+
+btw：Mapper - 可以是XML+Interface（without sql），也可以是Annotation+ SQL （without xml），两者还可以混用。
+对于xml情况，需要在Spring中配置mapper xml位置即可
 mybatis.mapper-locations=classpath:/xxx/mapper/*.xml
 
-#xml文件中对类型可以写短点儿，不写package。但是package要在下面定义aliase
+2. Entity -在xml中，有Entity类的定义，通过Aliase可以短一些。Spring里这样配置
 #use aliase to short name in xml. note: xml mapper and annotation can work together
 mybatis.type-aliases-package=com.xxx.hubdb.entity
 
 
+这里一个例子/网上Mybatis的例子不计其数，这里这是简单提一下
 
-# other configurations
+
+```
+@SpringBootApplication
+@ComponentScan(basePackages={"com.xxx"})
+@EnableScheduling
+@Configuration
+@MapperScan(basePackages = {"com.xxx.dao", "com.yyy.dao"})
+@EnableTransactionManagement
+public class Application {
+
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class);
+    }
+}
+
+//一个Annotation Mapper（记得把package目录假如Mapperscan的列表中）
+public interface AddressDAO {
+
+    @Select(value="select * from ${addressDataTableName} " +
+            " where addr=#{address}")
+    Address getAddressByAddress(@Param("addressDataTableName") String tableName,
+                                         @Param("address") String mainAddress);
+}
+```
 
 
-Other configurations
+
+# other configurations 其他配置
+
+## print mybatis debug logs / 打印debug logs
+
+打印mybatis的sql - 把mapper所在的package配置为DEBUG
+logging.level.com.huobi.wallet.sidechain.common.hubdb.dao=DEBUG
+https://stackoverflow.com/questions/41001188/spring-boot-with-spring-mybatis-how-to-force-it-to-logging-all-sql-queries
+
+
+## Other configurations
 mybatis.cacheEnabled=false
 mybatis.localCacheScope=STATEMENT #其实我没太明白。但是运行时，一些query可能返回过期结果，所以我总是把这个关掉。
 
