@@ -50,7 +50,7 @@ public interface AddressDAO {
 ## print mybatis debug logs / 打印debug logs
 
 打印mybatis的sql - 把mapper所在的package配置为DEBUG
-logging.level.com.huobi.wallet.sidechain.common.hubdb.dao=DEBUG
+logging.level.com.xxx.dao=DEBUG
 https://stackoverflow.com/questions/41001188/spring-boot-with-spring-mybatis-how-to-force-it-to-logging-all-sql-queries
 
 
