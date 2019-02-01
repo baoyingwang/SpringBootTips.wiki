@@ -74,6 +74,7 @@ Mapper/DAO
 
 
 # other configurations 其他配置
+参数列表，见官方网站 http://www.mybatis.org/mybatis-3/configuration.html
 
 ## print mybatis debug logs / 打印debug logs
 
