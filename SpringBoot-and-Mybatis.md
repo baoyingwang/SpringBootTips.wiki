@@ -44,6 +44,34 @@ public interface AddressDAO {
 ```
 
 
+# 获取db生成的key/自增主键
+- 在insert方法加上@Options(useGeneratedKeys = true)
+- insert后的Entity的id那个field就是其id
+- 注意insert的返回值不是其id，而是影响（插入）了多少行
+
+https://stackoverflow.com/questions/12241260/get-auto-genearated-key-for-the-inserted-record-in-mybatis
+譬如
+```
+Mapper/DAO
+    String insert="    insert into addr_task (id, s_applyaddr_message_id, track_request_id, " +
+            "      tx_hash, block_hash, block_height "；
+    @Insert(insert)
+    @Options(useGeneratedKeys = true)
+    int insert(SomeMessage message);
+
+调用者
+    @Autowired
+    private YourDAO dao;
+
+    public void yourMethod(){
+        SomeMessage message = new SomeMessage();
+        //set some value except id
+        dao.insert(message); //注意，这个insert方法的返回值一般为1，表示插入了一条记录。这个不是！不是！不是！插入记录的id。
+        
+        int idOfInsertedRecord = message.getId();
+    }
+```
+
 
 # other configurations 其他配置
 
