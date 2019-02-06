@@ -92,6 +92,8 @@ mybatis.configuration.mapUnderscoreToCamelCase=true
 
 # create mapper etc
 
+参考这个项目，关于使用MBG -  https://github.com/cjbi/wetech-admin . 这个项目还使用了其他技术（如shiro，hibernate validator等）用于其用户资源管理。
+
 create a Gradle file like below and run with "gradle -b build.mybatis.entity.gradle mbGenerator"
 ```
 
