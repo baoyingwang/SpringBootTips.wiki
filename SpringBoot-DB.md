@@ -45,13 +45,15 @@ class X{
 A workaround for above problem. But the workaround is NOT easy to use since it makes code complex. Try to review your business logic and confirm whether you can add @Transactional on the bean and be called directly.
 一个比较绕的解决办法.在下面的代码中，因为txWapper是autowired，所以spring proxy能够成功解析到。进而事物能够生效。这个方法我测试过了。但是要重新考虑，能不能把Transactional直接加在最外面的方法上。否则这个解决办法太绕了。
 ```
+注意-容易形成循环依赖 - X依赖TxWrapper，TxWrapper调用X的方法，则会出现问题（TxWrapper的父引用为null）。别用普通内部类了
 @Component
 class X{
     
     @Autowired
     private TxWrapper txWrapper;
     
-    class TxWrapper{
+    @Component
+    static class TxWrapper{
         
         @Transactional
         public void insertDataDirectly(){
@@ -66,7 +68,7 @@ class X{
 }
 ```
 
-3. 还有人说这个Transactional的方法必须是public的。我还没有试
+3. 这个Transactional的方法必须是public的(试过了-https://stackoverflow.com/questions/3037006/starting-new-transaction-in-spring-bean）
 4. 另外，一个生效的Transactional注解调用，可以调用多个含有mapper/dao的子调用，事物仍在存在/生效（不用声明另外的Transactional注解）。
 相反，如果这些子方法声明了Transactional注解，则还需要查看Propergation的东西。如果业务不太复杂，尽量避免。
 
@@ -134,5 +136,4 @@ public class DebugUtils {
     }
 }
 ```
-
 
